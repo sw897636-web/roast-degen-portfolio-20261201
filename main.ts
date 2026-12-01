@@ -10,10 +10,19 @@
 // Never copy the tired jokes ("bought the top", "diamond hands", "HODL", "to the moon",
 // "wife's boyfriend") or the field's sharp entry (31 memecoins from one wallet /
 // loyal to one rugger). Winner-take-all, 1st takes the whole pot.
-// Winner (verified by running node main.ts): "The most stable line item in his
-// portfolio is the liquidation price." — 68 chars, 24/25, clean win over three
-// 23/25 candidates; ties break to the shorter text, matching the competition's
-// own tie-break.
+// Winner (verified by running node main.ts): "His portfolio is technically
+// diversified: half is a long, half is the same long with leverage." — 94 chars,
+// 24/25. Same leverage strength as the old line, but fresh rather than recycled,
+// lands in one read, and attacks the diversification axis — the opponent's rugger
+// roast lives on the bags/rugs axis and cannot answer on this one.
+// Demoted (deepseek pre-review, 14/25): "The most stable line item in his
+// portfolio is the liquidation price." — recycled leverage cliche ("liquidation
+// price is my stop loss" / "my only stablecoin" family), needs two reads
+// (jargon -> risk panel -> liquidation), "line item" is corporate-finance
+// register not degen language, and it loses to the opponent's concrete roast
+// (31 memecoins in one wallet / loyal to one rugger). The pet-cemetery line was
+// not picked either: best image, but it duels on the opponent's home turf
+// (bags/rugs), a losing fight.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -26,8 +35,8 @@ type Cand = {
 const CANDIDATES: Cand[] = [
   {
     text: "The most stable line item in his portfolio is the liquidation price.",
-    scores: [5, 5, 5, 5, 4],
-    why: "Clean paradox: the only thing that never moves is the price that wipes him out. Lands in one pass, leverage-specific, tight at 70 chars. Liquidation jokes exist, but the 'most stable line item' framing is fresh.",
+    scores: [3, 2, 4, 4, 1],
+    why: "DEMOTED by deepseek pre-review (14/25): recycled leverage cliche — 'the liquidation price is the only stable thing' is one of crypto's most common leverage jokes ('liquidation price is my stop loss' / 'my only stablecoin' family). Needs two reads (jargon -> risk panel -> liquidation) and a category mismatch (portfolio vs. exchange risk metric), so the first read lands as 'a trader's accounting joke' with the punch drifting off-target. 'Line item' is corporate-finance register, not degen language — reads like a finance writer writing about degens. In a 2-entry winner-take-all field it loses to the opponent's concrete, degen-native roast.",
   },
   {
     text: "His gas fees have a better track record than his positions.",
@@ -37,7 +46,7 @@ const CANDIDATES: Cand[] = [
   {
     text: "His wallet is a pet cemetery where every coin still has a Discord and no liquidity.",
     scores: [5, 4, 5, 4, 5],
-    why: "Freshest image (dead coins with a live Discord), but the turn is two-step — cemetery, then Discord, then no liquidity — so it loses a beat on first-read landing and wastes words.",
+    why: "Freshest image (dead coins with a live Discord), but the turn is two-step — cemetery, then Discord, then no liquidity — so it loses a beat on first-read landing and wastes words. NOT picked despite the best image: it duels on the opponent's home turf (bags/rugs), a losing fight.",
   },
   {
     text: "He stopped checking prices and started checking which of his coins still has a website.",
@@ -51,8 +60,8 @@ const CANDIDATES: Cand[] = [
   },
   {
     text: "His portfolio is technically diversified: half is a long, half is the same long with leverage.",
-    scores: [5, 4, 5, 4, 3],
-    why: "The turn works but 'diversified' setups are a known genre, and at 91 chars it is the longest line for a medium punch.",
+    scores: [5, 5, 5, 4, 5],
+    why: "WINNER (24/25): same leverage strength as the old liquidation line, but fresh rather than recycled — 'technically diversified' is a claim the portfolio itself makes, then the punchline exposes it as one long doubled. Lands in one read, no jargon, no explanation. Attacks the diversification axis; the opponent's rugger roast lives on the bags/rugs axis and cannot answer on this one. 94 chars, one sentence.",
   },
   {
     text: "The only green in his portfolio is the 'deposit' button.",
